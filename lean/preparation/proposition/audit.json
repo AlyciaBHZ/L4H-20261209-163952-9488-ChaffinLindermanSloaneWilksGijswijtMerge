@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prefix X may be empty. A block can be the whole list, so exponent one is available for every nonempty input. The fallback value on the empty list is unused.",
+      "clause": "curling-number",
+      "conclusion": "The filtered finite supremum selects the largest attainable exponent. The same exponents are attainable in the original suffix-factorization definition.",
+      "definitions": "IsCurlAt compares the length-p times k suffix with k copies of its own length-p suffix. That final block must be Y in any factorization T = X Y^k.",
+      "dependencies": "List.drop, List.replicate and flatten specify the suffix test, and the finite range and supremum bound and select positive exponents.",
+      "hypotheses": "The positive block length and the bound p times k at most length(T) ensure the tested suffix exists. Membership of one guarantees the seed is nonempty.",
+      "nonvacuity": "For any nonempty list, taking the entire list as Y witnesses exponent one, so the maximum ranges over a populated set.",
+      "quantifiers": "The number is defined on each finite nonempty list, maximizing over all positive exponents with a suitable positive block length.",
+      "scope_and_credit": "This implements the authors’ definition in §1 on printed page 1. Only equality of entries is used, which permits the natural-number model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty seed fails membership, and the singleton [1] fails the last-entry condition. The minimum admissible length is two.",
+      "clause": "seed-domain",
+      "conclusion": "Every seed satisfying these two conditions is subject to the later first-hit and aligned-equality clauses.",
+      "definitions": "List membership detects an occurrence of one anywhere in the seed. On a nonempty list, getLast? returns the last entry as some value.",
+      "dependencies": "For any finite mismatch, an injective coding fixing one and all relevant positive curling numbers preserves all equality tests and the last-entry condition.",
+      "hypotheses": "Membership of one and the last-entry inequality jointly require an occurrence of one strictly before the final entry.",
+      "nonvacuity": "The seed [1, 2] documented by the pinned declaration has one in its first position and a distinct last entry.",
+      "quantifiers": "The target ranges over every natural-number list and every natural first-hit candidate, with the seed predicates as premises.",
+      "scope_and_credit": "The last sentence of §5 gives the ending condition and permits ones. Requiring an occurrence of one selects the newly admitted case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth iterate is already a prefix of the full continuation. The first appended entry belongs to the next iterate.",
+      "clause": "iteration",
+      "conclusion": "After each step the previous list remains an initial segment and the length has increased by one.",
+      "definitions": "The zero branch returns the original list. The successor branch uses step, which appends the singleton containing the current curling number.",
+      "dependencies": "The recursion relies on cn and the step definition s ++ [GijswijtMerge.cn s], which fixes the order of concatenation.",
+      "hypotheses": "Eligible seeds are nonempty, and appending preserves nonemptiness so the source definition applies at every step.",
+      "nonvacuity": "Each finite eligible seed yields a list at every finite step through the total recursion in iter.",
+      "quantifiers": "The iteration runs over every natural step index, starting at zero with the chosen finite seed.",
+      "scope_and_credit": "This is equation (1) in §1 on printed page 2, with iteration indices starting at zero as in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the condition on earlier steps is vacuous. A seed that never appends one provides no t with these premises.",
+      "clause": "first-appended-one",
+      "conclusion": "The two premises identify exactly the occurrence at which the equality with the continuation of G begins.",
+      "definitions": "The curling number of S_t is the next term, so the finite extension is S_t and it has length equal to the seed length plus t.",
+      "dependencies": "The conditions refer to cn composed with iter and use the strict natural order to specify the first hit.",
+      "hypotheses": "The equality at t and strict earlier exclusions make t the least step at which the iteration is about to append one.",
+      "nonvacuity": "The pinned result uses [1, 2] at t = 0 and its documented first step appends one, so the premises have an instance.",
+      "quantifiers": "For each seed, t is a natural step, and the second premise quantifies over every earlier natural step r.",
+      "scope_and_credit": "Section 1 gives the first-hit and extension definitions on printed pages 2–3. The frozen case uses per-seed first-hit existence in place of a global conjecture premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index n is inside the chosen list at every n, which leaves getD’s zero default unused. Index zero is the first entry of a nonempty seed.",
+      "clause": "infinite-continuation",
+      "conclusion": "The pointwise sequence defined by term has every iterate as an initial segment of the infinite continuation.",
+      "definitions": "Term takes index n from an iterate of length length(s) + n + 1. Because steps append, this entry is stable in every longer iterate.",
+      "dependencies": "The construction uses length growth and preservation of existing entries under iter, followed by the list indexing operation getD.",
+      "hypotheses": "The first-hit premises identify the relevant finite extension. The coordinate function itself is available for all finite seeds.",
+      "nonvacuity": "For the seed [1, 2] the full continuation includes the seed at indices zero and one, and starts appending at index two.",
+      "quantifiers": "Each output coordinate n is a natural index of the full continuation, including the original entries of the seed.",
+      "scope_and_credit": "The notation for infinite continuation and the pre-hit prefix comes from §1 on printed page 3 and is used in Theorem 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term of G is the entry already present in its singleton seed. The first step from that seed appends the next term.",
+      "clause": "gijswijt-sequence",
+      "conclusion": "G at index zero is the seed entry one, and all further entries come from repeatedly appending the current curling number.",
+      "definitions": "The fixed list [1] is the singleton seed, and term generates its continuation by exactly the same curling-number iteration.",
+      "dependencies": "The abbreviation expands directly to term with [1], so it uses the same cn, step, iter and indexing operations.",
+      "hypotheses": "The singleton seed used to define G is independent of the membership and last-entry premises on the seed being compared.",
+      "nonvacuity": "Section 5 gives the initial segment beginning 1, 1, 2, 1, 1, consistent with the definition from the singleton seed.",
+      "quantifiers": "The right side gives the value of G at every natural coordinate, with the same indexing used for all continuations.",
+      "scope_and_credit": "Section 5 on printed page 22 names Gijswijt’s sequence A090822, credits D. Gijswijt and gives its generation from a single one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset zero aligns the appended one with the singleton seed of G. A single later mismatch suffices to negate the universal equality.",
+      "clause": "aligned-equality",
+      "conclusion": "The coordinate equality specifies precisely the displayed infinite concatenation, starting at the first appended one with G at index zero.",
+      "definitions": "Juxtaposition concatenates the finite prefix of length length(s) + t with G. The existing prefix already agrees with the full continuation.",
+      "dependencies": "The alignment uses the definitions of iter, term and G and the fact that each iterated step increments length by one.",
+      "hypotheses": "The membership, last-entry and first-hit premises apply jointly before this universal comparison begins.",
+      "nonvacuity": "The fixed upstream statement documents the seed [1, 2], t = 0, and a disagreement at offset four, corresponding to the seventh full term.",
+      "quantifiers": "The equality must hold for every natural offset m, for every seed and first-hit step satisfying the previous premises.",
+      "scope_and_credit": "The §6 question imports the equality from Theorem 23 and the new seed class from the final sentence of §5. The fixed TrureTuring result supplies the later disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "42e9c7a12d05151d24d060d1e6e3e6c3cf7924bd2dd91d03688ba73100994028",
+  "repository": "lean4human/L4H-20261209-163952-9488-ChaffinLindermanSloaneWilksGijswijtMerge",
+  "reviewer_operation": "site-review-GBdOTezMEddLk-uiw6D5qbbnuGFDCkRP7sHL18VICq0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 12 in §6 refers to the last sentence of §5. That sentence changes the admissible seed class of Theorem 23 and retains the displayed alignment. Section 1 supplies the curling number, the iteration, the least first-hit time and the extension convention. Section 5 supplies G. The frozen material makes finite tail length explicit per seed, and its zero-based conclusion matches concatenation with G at the first appended one. The natural-number model preserves every finite witness by injective relabeling that fixes the relevant positive counts. The pinned upstream result refutes this same finite-tail proposition.",
+  "source_digest": "5a9c76840d9cf48971403c237a39650383edc03658dd3722a5ebcdb82a3f768e",
+  "target_id": "proposition"
+}

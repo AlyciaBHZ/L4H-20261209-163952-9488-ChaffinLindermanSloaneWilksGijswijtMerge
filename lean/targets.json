@@ -24,6 +24,30 @@
           "value": "这个等式检验首次追加的 $1$ 是否开启一个仅由单项初始序列决定的后续过程，与此前各项的取值无关。"
         }
       },
+      "review": {
+        "boundary_cases": "The seed is nonempty by membership of one. Seeds ending in one are excluded. A first appended one at t = 0 is permitted. The zero-index equality at m = 0 compares that first appended one with the first one of G.",
+        "correspondence": {
+          "conclusion": "The frozen target asserts equality at every zero-based offset m of G, starting from index length(s) + t in the full continuation of the seed.",
+          "correspondence": "A nonempty repeated block is determined by its positive length and is the final block of the repeated suffix. Each step appends exactly one term, so the prefix at step t has length length(s) + t and the first appended one has that zero-based index.",
+          "definitions": "The curling number is the greatest positive suffix repetition count. Equation (1) appends this count at each step. The extension ends immediately before the first appended one. The same iteration starting at the singleton one defines G.",
+          "hypotheses": "The seed contains one and has a different last entry. The witnesses for a finite first hit are that the curling number at step t is one and that it differs from one at every earlier step.",
+          "reviewer": "site-review-GBdOTezMEddLk-uiw6D5qbbnuGFDCkRP7sHL18VICq0",
+          "scope": "This is the finite-tail equality for seeds containing one and ending in a different entry. Theorem 23 assumed the global curling number conjecture to supply a finite extension. The source reading fixes the per-seed finite-hit premise and the alignment at the first appended one.",
+          "source_statement": "Question 12 on printed page 24 points to the last sentence of §5 on page 23. The frozen question takes Theorem 23’s displayed equality for newly admitted seeds whose first appended one exists."
+        },
+        "dependencies": "The frozen statement uses Mathlib lists and a Finset maximum. The source proof of Theorem 23 provides context, and the fixed upstream refutation is used in the separate solution file.",
+        "domains": "The source starts from finite lists of integers. For any fixed finite test horizon, injectively encode the integers occurring in the seed together with all possible appended curling numbers up to the maximum prefix length into naturals, fixing the latter values and one. Every test of a suffix repetition, every hit of one and the final comparison is then preserved. A violation has a finite witness t and m, so this suffices for equivalence of the universal finite-tail assertions. Natural seeds are also integer seeds.",
+        "evidence": {
+          "audit_sha256": "caf8af02c8fbd8dbf9227dcf7e49222fbbed2593f2bd61583e5d06cbd5368fc8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "42e9c7a12d05151d24d060d1e6e3e6c3cf7924bd2dd91d03688ba73100994028"
+        },
+        "nonvacuity": "The pinned declaration documents the eligible seed [1, 2] with first appended one at t = 0 and a disagreement at offset m = 4.",
+        "preparer": "site-publication-03a237616b4c5b2ac8f4c2c2f692bd45c0ad4eea",
+        "reviewer": "site-review-GBdOTezMEddLk-uiw6D5qbbnuGFDCkRP7sHL18VICq0",
+        "source_sha256": "5a9c76840d9cf48971403c237a39650383edc03658dd3722a5ebcdb82a3f768e",
+        "target_digest": "5801306d0fa7803bba78a5f66742ef47f3a70e24bf8f867166b496c6a12f6d83"
+      },
       "source": {
         "authors": [
           "Benjamin Chaffin",
@@ -37,7 +61,7 @@
         "revision": "03a237616b4c5b2ac8f4c2c2f692bd45c0ad4eea",
         "sha256": "5a9c76840d9cf48971403c237a39650383edc03658dd3722a5ebcdb82a3f768e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5801306d0fa7803bba78a5f66742ef47f3a70e24bf8f867166b496c6a12f6d83"
     }
   }
