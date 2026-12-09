@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-163952-9488-ChaffinLindermanSloaneWilksGijswijtMerge",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S$ be a finite integer sequence that contains $1$ and whose last entry is different from $1$. Suppose the curling-number iteration starting from $S$ eventually appends a $1$. Write $S^{(e)}$ for the finite prefix immediately before that first appended $1$, $S^{(\\infty)}$ for the infinite continuation, and $G$ for Gijswijt’s sequence. Must the equality\n\n$$S^{(\\infty)} = S^{(e)}G$$\n\nhold for every such $S$, with the first appended $1$ aligned with the first term of $G$?",
+          "title": "Chaffin–Linderman–Sloane–Wilks Question 12 on merging with Gijswijt’s sequence",
+          "value": "The equality asks whether the first appended $1$ starts a continuation determined entirely by the one-element seed, independently of the earlier entries."
+        },
+        "zh": {
+          "statement": "设 $S$ 为一个含有 $1$ 且末项不等于 $1$ 的有限整数序列。假设从 $S$ 开始反复追加卷曲数时，最终会追加一个 $1$。记首次追加的 $1$ 之前的有限前缀为 $S^{(e)}$，无限延拓为 $S^{(\\infty)}$，Gijswijt 数列为 $G$。对每个这样的 $S$，是否都有\n\n$$S^{(\\infty)} = S^{(e)}G$$\n\n成立，其中首次追加的 $1$ 与 $G$ 的首项对齐？",
+          "title": "Chaffin–Linderman–Sloane–Wilks 关于并入 Gijswijt 数列的问题 12",
+          "value": "这个等式检验首次追加的 $1$ 是否开启一个仅由单项初始序列决定的后续过程，与此前各项的取值无关。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Chaffin",
+          "John P. Linderman",
+          "N. J. A. Sloane",
+          "Allan R. Wilks"
+        ],
+        "locator": "§6, Question 12, printed p. 24, referring to the last sentence of §5 after Theorem 23, printed p. 23. 印刷页第 24 页第 6 节问题 12，指向印刷页第 23 页第 5 节定理 23 后的末句。",
+        "path": "README.md",
+        "prior_credit": "Chaffin, Linderman, Sloane, and Wilks posed Question 12 in the cited version. They proved Theorem 23 for seeds containing no ones under the curling number conjecture. The cited TrureTuring declaration refutes the aligned equality in the new case of a seed containing a one, ending in a different integer, and having finite tail length.",
+        "revision": "03a237616b4c5b2ac8f4c2c2f692bd45c0ad4eea",
+        "sha256": "5a9c76840d9cf48971403c237a39650383edc03658dd3722a5ebcdb82a3f768e"
+      },
+      "state": "preparing",
+      "target_digest": "5801306d0fa7803bba78a5f66742ef47f3a70e24bf8f867166b496c6a12f6d83"
+    }
+  }
 }
